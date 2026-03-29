@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+button,
+a,
+select,
+[role="button"],
+[onclick] {
+  cursor: pointer;
+}
+
 :root {
   --color-primary: #f97316;
   --color-primary-dark: #ea580c;

@@ -1,16 +1,16 @@
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 
 const cartItems = [
-  { id: "1", name: "Flat White", qty: 1, price: 3.8, emoji: "☕" },
-  { id: "2", name: "Croissant", qty: 2, price: 2.5, emoji: "🥐" },
+  { id: "1", name: "Late slana karamela M", qty: 1, price: 575, emoji: "🍯" },
+  { id: "2", name: "Mafin sa borovnicom", qty: 2, price: 350, emoji: "🧁" },
 ];
 
 const pickupTimes = ["ASAP", "10:30", "11:00", "11:30", "12:00"];
 
 const pastOrders = [
-  { id: "#0421", date: "Today, 8:15 AM", items: "Flat White, Croissant", total: "€6.30", status: "Ready", pts: 14 },
-  { id: "#0420", date: "Yesterday, 9:00 AM", items: "Oat Latte x2", total: "€8.40", status: "Completed", pts: 20 },
-  { id: "#0418", date: "Mar 27, 7:45 AM", items: "Cold Brew, Banana Bread", total: "€7.00", status: "Completed", pts: 18 },
+  { id: "#0421", date: "Today, 8:15 AM", items: "Late S, Mafin sa borovnicom", total: "RSD 700", status: "Ready", pts: 18 },
+  { id: "#0420", date: "Yesterday, 9:00 AM", items: "Kapučino M x2", total: "RSD 900", status: "Completed", pts: 20 },
+  { id: "#0418", date: "Mar 27, 7:45 AM", items: "V60 Hario, Brauni", total: "RSD 935", status: "Completed", pts: 23 },
 ];
 
 export default function OrderScreen() {
@@ -30,13 +30,13 @@ export default function OrderScreen() {
                 <Text style={styles.cartName}>{item.name}</Text>
                 <Text style={styles.cartQty}>x{item.qty}</Text>
               </View>
-              <Text style={styles.cartPrice}>€{(item.price * item.qty).toFixed(2)}</Text>
+              <Text style={styles.cartPrice}>RSD {(item.price * item.qty).toLocaleString()}</Text>
             </View>
           ))}
           <View style={styles.cartDivider} />
           <View style={styles.cartTotalRow}>
             <Text style={styles.cartTotalLabel}>Total</Text>
-            <Text style={styles.cartTotalValue}>€{subtotal.toFixed(2)}</Text>
+            <Text style={styles.cartTotalValue}>RSD {subtotal.toLocaleString()}</Text>
           </View>
           <Text style={styles.ptsEarned}>You'll earn +{ptsEarned} pts with this order</Text>
         </View>
@@ -59,7 +59,7 @@ export default function OrderScreen() {
 
       {/* Place Order Button */}
       <Pressable style={styles.orderButton}>
-        <Text style={styles.orderButtonText}>Place Order — €{subtotal.toFixed(2)}</Text>
+        <Text style={styles.orderButtonText}>Place Order — RSD {subtotal.toLocaleString()}</Text>
       </Pressable>
       <Text style={styles.skipLine}>Skip the line — your order will be ready when you arrive</Text>
 

@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 export default function HomeScreen() {
   const points = 340;
   const streak = 3;
-  const todayOffer = "Flat white -30% until 4 PM";
+  const todayOffer = "Late slana karamela -30% do 16h";
 
   return (
     <ScrollView style={styles.container}>

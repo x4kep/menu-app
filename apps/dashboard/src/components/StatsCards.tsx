@@ -1,8 +1,8 @@
 const stats = [
   { label: "Total Orders", value: "1,284", change: "+12%", up: true },
-  { label: "Revenue", value: "$32,450", change: "+8%", up: true },
+  { label: "Revenue", value: "RSD 824,500", change: "+8%", up: true },
   { label: "Active Loyalty Members", value: "1,636", change: "+24%", up: true },
-  { label: "Avg Order Value", value: "$25.26", change: "-2%", up: false },
+  { label: "Avg Order Value", value: "RSD 642", change: "-2%", up: false },
 ];
 
 export function StatsCards() {

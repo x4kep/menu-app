@@ -1,19 +1,42 @@
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 import { useState } from "react";
 
-const categories = ["Popular", "Coffee", "Tea", "Food", "Pastries"];
+const categories = ["Popular", "Kafe", "Specijalna", "Napici", "Čaj", "Hrana", "Dezerti"];
 
 const menuItems = [
-  { id: "1", name: "Flat White", desc: "Double ristretto, steamed milk", price: "€3.80", emoji: "☕", category: "Coffee", pts: 10 },
-  { id: "2", name: "Cappuccino", desc: "Espresso, steamed milk foam", price: "€3.50", emoji: "☕", category: "Coffee", pts: 10 },
-  { id: "3", name: "Oat Latte", desc: "Espresso with oat milk", price: "€4.20", emoji: "🥛", category: "Coffee", pts: 15 },
-  { id: "4", name: "Matcha Latte", desc: "Ceremonial grade matcha, milk", price: "€4.50", emoji: "🍵", category: "Tea", pts: 15 },
-  { id: "5", name: "Chai Latte", desc: "Spiced chai, steamed milk", price: "€4.00", emoji: "🍵", category: "Tea", pts: 10 },
-  { id: "6", name: "Croissant", desc: "Freshly baked, butter croissant", price: "€2.50", emoji: "🥐", category: "Pastries", pts: 8 },
-  { id: "7", name: "Avocado Toast", desc: "Sourdough, avo, chilli flakes", price: "€6.50", emoji: "🥑", category: "Food", pts: 8 },
-  { id: "8", name: "Banana Bread", desc: "Warm, with walnuts", price: "€3.00", emoji: "🍞", category: "Pastries", pts: 8 },
-  { id: "9", name: "Açaí Bowl", desc: "Açaí, granola, berries", price: "€7.50", emoji: "🫐", category: "Food", pts: 8 },
-  { id: "10", name: "Cold Brew", desc: "12hr cold-steeped, smooth", price: "€4.00", emoji: "🧊", category: "Coffee", pts: 10 },
+  // KAFE
+  { id: "1", name: "Espreso S", desc: "250ml", price: "RSD 150", emoji: "☕", category: "Kafe", pts: 10 },
+  { id: "2", name: "Amerikano M", desc: "350ml", price: "RSD 350", emoji: "☕", category: "Kafe", pts: 10 },
+  { id: "3", name: "Kapučino S", desc: "250ml", price: "RSD 350", emoji: "☕", category: "Kafe", pts: 10 },
+  { id: "4", name: "Kapučino M", desc: "350ml", price: "RSD 450", emoji: "☕", category: "Kafe", pts: 10 },
+  { id: "5", name: "Late S", desc: "250ml", price: "RSD 350", emoji: "☕", category: "Kafe", pts: 10 },
+  { id: "6", name: "Late M", desc: "350ml", price: "RSD 450", emoji: "☕", category: "Kafe", pts: 10 },
+  { id: "7", name: "Flat White S", desc: "250ml", price: "RSD 425", emoji: "☕", category: "Kafe", pts: 15 },
+  { id: "8", name: "V60 / Hario M", desc: "350ml — Pour over", price: "RSD 575", emoji: "☕", category: "Kafe", pts: 15 },
+  { id: "9", name: "Domaća kafa M", desc: "350ml — Turkish coffee", price: "RSD 300", emoji: "☕", category: "Kafe", pts: 10 },
+  // SPECIJALNA KAFA
+  { id: "10", name: "Late bundeva S", desc: "250ml — Pumpkin latte", price: "RSD 488", emoji: "🎃", category: "Specijalna", pts: 15 },
+  { id: "11", name: "Late slana karamela M", desc: "350ml — Salted caramel", price: "RSD 575", emoji: "🍯", category: "Specijalna", pts: 15 },
+  { id: "12", name: "Kapućino vanila M", desc: "350ml — Vanilla cappuccino", price: "RSD 563", emoji: "🍦", category: "Specijalna", pts: 15 },
+  { id: "13", name: "Masala late M", desc: "350ml — Masala latte", price: "RSD 575", emoji: "🫖", category: "Specijalna", pts: 15 },
+  // OSTALI NAPICI
+  { id: "14", name: "Topla čokolada M", desc: "350ml — Hot chocolate", price: "RSD 563", emoji: "🍫", category: "Napici", pts: 10 },
+  { id: "15", name: "Plazma šejk M", desc: "350ml — Plazma milkshake", price: "RSD 500", emoji: "🥤", category: "Napici", pts: 10 },
+  { id: "16", name: "Matcha late M", desc: "350ml — Matcha latte", price: "RSD 563", emoji: "🍵", category: "Napici", pts: 15 },
+  { id: "17", name: "Ceđena pomorandža M", desc: "350ml — Fresh orange juice", price: "RSD 625", emoji: "🍊", category: "Napici", pts: 10 },
+  // ČAJ
+  { id: "18", name: "Crni čaj", desc: "400ml — Black tea", price: "RSD 375", emoji: "🫖", category: "Čaj", pts: 10 },
+  { id: "19", name: "Zeleni čaj", desc: "400ml — Green tea", price: "RSD 375", emoji: "🍃", category: "Čaj", pts: 10 },
+  { id: "20", name: "Čaj od nane", desc: "400ml — Mint tea", price: "RSD 375", emoji: "🌿", category: "Čaj", pts: 10 },
+  // HRANA
+  { id: "21", name: "Sirniki (3 kom)", desc: "Cottage cheese pancakes", price: "RSD 738", emoji: "🥞", category: "Hrana", pts: 8 },
+  { id: "22", name: "Avokado tost", desc: "Hleb, avokado, jaje, pesto", price: "RSD 775", emoji: "🥑", category: "Hrana", pts: 8 },
+  // DEZERTI
+  { id: "23", name: "Brauni", desc: "Čokoladni dezert", price: "RSD 360", emoji: "🍫", category: "Dezerti", pts: 8 },
+  { id: "24", name: "Mafin sa borovnicom", desc: "Mekani mafin", price: "RSD 350", emoji: "🧁", category: "Dezerti", pts: 8 },
+  { id: "25", name: "Pannacotta sa mangom", desc: "Kremasti dezert sa voćnim sosom", price: "RSD 330", emoji: "🍮", category: "Dezerti", pts: 8 },
+  { id: "26", name: "Makaron (3 kom)", desc: "Mini-kolačići od badema", price: "RSD 260", emoji: "🍪", category: "Dezerti", pts: 8 },
+  { id: "27", name: "Vafl tuba", desc: "Sa kondenzovanim mlekom", price: "RSD 400", emoji: "🧇", category: "Dezerti", pts: 8 },
 ];
 
 export default function MenuScreen() {

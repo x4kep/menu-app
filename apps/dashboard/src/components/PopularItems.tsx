@@ -1,9 +1,9 @@
 const popularItems = [
-  { name: "Classic Burger", orders: 142, revenue: "$2,128.58" },
-  { name: "Margherita Pizza", orders: 98, revenue: "$1,665.02" },
-  { name: "Fish & Chips", orders: 87, revenue: "$1,391.13" },
-  { name: "Caesar Salad", orders: 76, revenue: "$911.24" },
-  { name: "Tiramisu", orders: 65, revenue: "$649.35" },
+  { name: "Late S", orders: 284, revenue: "RSD 99,400" },
+  { name: "Kapučino M", orders: 196, revenue: "RSD 88,200" },
+  { name: "Late slana karamela M", orders: 142, revenue: "RSD 81,650" },
+  { name: "Mafin sa borovnicom", orders: 118, revenue: "RSD 41,300" },
+  { name: "Sirniki (3 kom)", orders: 95, revenue: "RSD 70,110" },
 ];
 
 export function PopularItems() {
