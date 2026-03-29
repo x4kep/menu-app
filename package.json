@@ -1,0 +1,26 @@
+{
+  "name": "menu-app",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "clean": "turbo clean",
+    "dev:marketing": "turbo dev --filter=@menu-app/marketing",
+    "dev:dashboard": "turbo dev --filter=@menu-app/dashboard",
+    "dev:customer": "cd apps/customer && npx expo start",
+    "build:marketing": "turbo build --filter=@menu-app/marketing",
+    "build:dashboard": "turbo build --filter=@menu-app/dashboard"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0"
+  },
+  "packageManager": "npm@10.0.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
